@@ -28,6 +28,13 @@ export const RULES = [
     suggestion: "say the thing once, directly, instead of the not-X-but-Y frame",
   },
   {
+    id: "not-x-but-y",
+    title: "Not X, but Y",
+    pattern:
+      /\bnot (?:a|an|the|one) [^.,;!?\n]{1,40}, but (?:a|an|the|one)\b/i,
+    suggestion: "state Y; the negated X is usually scaffolding",
+  },
+  {
     id: "not-x-it-is-y",
     title: "It is not X. It is Y.",
     pattern:
@@ -136,6 +143,13 @@ function isMetadataLine(line) {
   );
 }
 
+function structuralUse(line) {
+  const t = line.trim();
+  if (t.startsWith("#")) return "heading separator";
+  if (/^[-*+]\s+\*\*/.test(t)) return "list label separator";
+  return null;
+}
+
 export function lintText(text, path = "<text>") {
   const lines = text.split(/\r?\n/);
   const hits = [];
@@ -168,6 +182,9 @@ export function lintText(text, path = "<text>") {
         } else if (metadata) {
           possibleFp = true;
           reason = "metadata/generated line";
+        } else if (rule.id === "em-dash" && structuralUse(line)) {
+          possibleFp = true;
+          reason = structuralUse(line);
         }
         hits.push({
           file: path,

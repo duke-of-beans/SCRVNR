@@ -24,6 +24,13 @@ test("catches the two-sentence negation frame", () => {
   assert.ok(ids("It is not a bug. It is a feature.").includes("not-x-it-is-y"));
 });
 
+test("catches not-a-X-but-a-Y", () => {
+  assert.ok(
+    ids("Each tenant is a character — not a register of one person, but a distinct character.")
+      .includes("not-x-but-y")
+  );
+});
+
 test("catches empty openers and formal transitions", () => {
   const found = ids("At its core, this matters. Moreover, it always did.");
   assert.ok(found.includes("empty-opener"));
@@ -71,6 +78,14 @@ test("flags generated metadata lines as possible false positives", () => {
   const result = lintText("- `wo-20261016-dc38fb7a` **new prose rules** — merged");
   assert.ok(result.hits.length > 0);
   assert.ok(result.hits.every((h) => h.possibleFp && h.reason === "metadata/generated line"));
+});
+
+test("flags structural em dashes as possible false positives", () => {
+  const heading = lintText("## \u00a70 \u2014 What This Is").hits.find((h) => h.rule === "em-dash");
+  assert.equal(heading.possibleFp, true);
+  assert.equal(heading.reason, "heading separator");
+  const prose = lintText("It was late \u2014 too late to call.").hits.find((h) => h.rule === "em-dash");
+  assert.equal(prose.possibleFp, false);
 });
 
 test("clean prose produces no hits", () => {
