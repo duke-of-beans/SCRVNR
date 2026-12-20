@@ -1,0 +1,29 @@
+{
+  "ran": true,
+  "result": "Built a dependency-free 11-rule voice linter and ran it on the three prose docs present in this checkout (the named davidkirsch.me essays are not in the repo and the sandbox has no network): 2,079 words, 25 hits, 15 flagged as possible false positives. The only real hot spot is the multi-tenant design doc, with 21 em-dash hits of which 15 are section/list separators, leaving 6 genuine prose em dashes (2.9 per 1,000 words) plus one not-X-but-Y, one intensifier, and two 'actually' hits; the other two docs were nearly clean.",
+  "data": "Three tracked prose documents: README.md (189 words), SCRVNR_MULTI_TENANT_DESIGN.md (1,451 words), docs/prototypes/README-wo-20261220-f64b323c.md (439 words). The three published davidkirsch.me essays named by the order are not in this checkout and could not be fetched, so this is the in-repo proxy corpus.",
+  "not_run_because": null,
+  "next": [
+    {
+      "task": "Export the three published davidkirsch.me essays into docs/prototypes/corpus/ and rerun `node tools/voice-lint.mjs docs/prototypes/corpus/*.md --json`.",
+      "why": "The order's claim is about how often David's own published prose trips the rules, and the current numbers come from in-repo docs standing in for those essays.",
+      "obvious": true,
+      "repo": "duke-of-beans/SCRVNR-private",
+      "needs_david": null
+    },
+    {
+      "task": "Move RULES into a data file the CLI loads, so the canonical Voice & Writing Guidelines and Prose Rules are the single source of truth.",
+      "why": "The rule set is currently hard-coded from the described corrections, not imported from the actual guideline files.",
+      "obvious": true,
+      "repo": "duke-of-beans/SCRVNR-private",
+      "needs_david": null
+    },
+    {
+      "task": "Calibrate the em-dash and intensifier false-positive heuristics on the essay corpus and measure precision before enabling --fail-on-hit.",
+      "why": "The proxy run already shows 15 of 25 hits are structural markup and one 'very' hit is legitimate emphasis, so precision decides whether the rule can gate anything.",
+      "obvious": false,
+      "repo": "duke-of-beans/SCRVNR-private",
+      "needs_david": null
+    }
+  ]
+}
