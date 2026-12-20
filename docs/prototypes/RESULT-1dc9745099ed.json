@@ -1,0 +1,29 @@
+{
+  "ran": true,
+  "result": "Built a dependency-free rule that flags duration estimates in plan/handoff text while ignoring date windows. Over the 5 handoff docs visible in this repo it found 0 duration estimates and 2 date windows ('last 30 days' in STATUS.md and '90 days after' in the receipt template); a 3-hit plan fixture was caught 3/3 and all 10 tests pass.",
+  "data": "5 tracked Markdown handoff docs (README.md, BACKLOG.md, STATUS.md, SCRVNR_MULTI_TENANT_DESIGN.md, docs/receipts/RECEIPT_TEMPLATE_RULES_WORKER_ERROR.md), plus docs/prototypes/examples/plan-with-estimates.md as a positive fixture.",
+  "not_run_because": null,
+  "next": [
+    {
+      "task": "Run the rule over the full work-order store and Claude plan/transcript text, not just committed docs.",
+      "why": "The repo's handoff docs contain zero estimates, so the pattern must live in agent plans and order text the repo does not commit.",
+      "obvious": true,
+      "repo": "duke-of-beans/SCRVNR-private",
+      "needs_david": null
+    },
+    {
+      "task": "Wire the rule into the existing voice lint pass behind a flag, with a per-repo allowlist for narrative prose.",
+      "why": "A standalone prototype only catches files it is pointed at; a lint pass sees every plan before it ships.",
+      "obvious": true,
+      "repo": "duke-of-beans/SCRVNR-private",
+      "needs_david": null
+    },
+    {
+      "task": "Calibrate window-vs-estimate classification on 20 real plans and measure false positives before enabling --fail-on-hit.",
+      "why": "Policy windows and story time-skips can look like estimates; precision decides whether the rule can gate anything.",
+      "obvious": false,
+      "repo": "duke-of-beans/SCRVNR-private",
+      "needs_david": null
+    }
+  ]
+}
