@@ -1,0 +1,29 @@
+{
+  "ran": true,
+  "result": "Built a 3-rule corrections linter (sacred-register, delete-instead-of-fix, omit-the-gap) on the existing voice-lint engine and ran it on the two SCRVNR prose drafts in this checkout (SCRVNR_MULTI_TENANT_DESIGN.md and README.md, 1,640 words): 0 hits from all three rules. The same linter fires 4 hits on a positive-control sample (2 sacred-register, 1 delete-instead-of-fix, 1 omit-the-gap), so the zero means these drafts do not contain the patterns, not that the rules are dead; across all 7 tracked Markdown files (5,558 words) the corrections find only 2 'not implemented' hits, both on generated metadata lines.",
+  "data": "Two SCRVNR prose drafts: SCRVNR_MULTI_TENANT_DESIGN.md (1,451 words) and README.md (189 words). Also ran the corrections over all 7 tracked Markdown files (5,558 words) and over docs/prototypes/examples/corrections-sample.md (66 words) as a positive control. The raw D14/D13/D11 records and canonical Prose Rules file are not in this checkout, so the rules were encoded from the order's summaries and the prose rules already in tools/voice-lint.mjs.",
+  "not_run_because": null,
+  "next": [
+    {
+      "task": "Backtest the three rules against the actual D14/D13/D11 correction quotes and the canonical Prose Rules file, then tighten the patterns.",
+      "why": "Zero hits on the drafts cannot distinguish clean prose from patterns that are too narrow, and the raw records are not in this checkout.",
+      "obvious": true,
+      "repo": "duke-of-beans/SCRVNR-private",
+      "needs_david": null
+    },
+    {
+      "task": "Point the corrections linter at the real SCRVNR scene drafts and report per-rule counts.",
+      "why": "The order names SCRVNR drafts, but this checkout only contains the design doc and README, so the finding is limited to those two files.",
+      "obvious": true,
+      "repo": "duke-of-beans/SCRVNR-private",
+      "needs_david": null
+    },
+    {
+      "task": "Wire the new rule set into the existing voice pass behind its own flag, keeping --fail-on-hit off until a precision number exists.",
+      "why": "The rule list is proven to fire on the positive control, so it can run alongside the current pass while the backtest is pending.",
+      "obvious": true,
+      "repo": "duke-of-beans/SCRVNR-private",
+      "needs_david": null
+    }
+  ]
+}

@@ -150,7 +150,7 @@ function structuralUse(line) {
   return null;
 }
 
-export function lintText(text, path = "<text>") {
+export function lintText(text, path = "<text>", rules = RULES) {
   const lines = text.split(/\r?\n/);
   const hits = [];
   let inFence = false;
@@ -166,7 +166,7 @@ export function lintText(text, path = "<text>") {
     const ranges = quoteRanges(line);
     const metadata = isMetadataLine(line);
 
-    for (const rule of RULES) {
+    for (const rule of rules) {
       const re = new RegExp(rule.pattern.source, "gi");
       let match;
       while ((match = re.exec(masked)) !== null) {
@@ -203,9 +203,9 @@ export function lintText(text, path = "<text>") {
   return { path, words, hits };
 }
 
-export function summarise(results) {
+export function summarise(results, rules = RULES) {
   const byRule = {};
-  for (const rule of RULES) byRule[rule.id] = { hits: 0, possibleFps: 0 };
+  for (const rule of rules) byRule[rule.id] = { hits: 0, possibleFps: 0 };
   let words = 0;
   let totalHits = 0;
   let possibleFps = 0;
@@ -259,15 +259,15 @@ function parseArgs(argv) {
   return { files: files.length ? files : DEFAULT_FILES, flags };
 }
 
-export function formatReport(report) {
+export function formatReport(report, rules = RULES, label = "voice-lint") {
   const out = [];
   out.push(
-    `voice-lint: ${report.totals.files} files, ${report.totals.words} words, ` +
+    `${label}: ${report.totals.files} files, ${report.totals.words} words, ` +
       `${report.totals.hits} hits, ${report.totals.possibleFps} possible false positives`
   );
   out.push("");
   out.push("rule                      hits  possibleFp");
-  for (const rule of RULES) {
+  for (const rule of rules) {
     const row = report.totals.byRule[rule.id];
     out.push(
       `${rule.id.padEnd(24)} ${String(row.hits).padStart(5)} ${String(
