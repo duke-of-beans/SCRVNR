@@ -1,0 +1,37 @@
+{
+  "ran": true,
+  "result": "Built tools/scene_reader.py, a one-scene reader with neutts-mini-1 as the first try and piper, espeak-ng, macOS say and an opt-in mock tone as fallbacks; it cleans scene 28 to 155 words / 748 characters and writes a WAV plus a JSON sidecar. The sandbox has no TTS engine, network or GPU, so no real speech was produced: the mock path wrote a valid 1.292s mono 24 kHz WAV (SHA-256 1003f8dbff9bd97f8b93653690f709479a5a0c9f5734838a1532bd997c9ccf03) and 15 of 15 tests pass, including the auto-fallback and piper download-error paths.",
+  "data": "docs/prototypes/examples/scene-28.txt (155 words, 748 characters) as a stand-in for the real SCRVNR scene draft; tests use synthetic samples. Real neutts-mini-1 weights and a reference voice clip are not in this checkout.",
+  "not_run_because": null,
+  "next": [
+    {
+      "task": "Run the piper fallback end to end on scene 28 in a container with network, using the needs command below.",
+      "why": "This is the one step that proves real speech, a real WAV and a real sidecar, and it needs no reference clip.",
+      "obvious": true,
+      "repo": "duke-of-beans/SCRVNR-private",
+      "needs_david": null
+    },
+    {
+      "task": "Fetch the neutts-mini-1 weights, record a 10s reference clip, and render scene 28 through the first-try engine.",
+      "why": "The order names neutts-mini-1 first, and model inference is the only unverified part of the reader.",
+      "obvious": true,
+      "repo": "duke-of-beans/SCRVNR-private",
+      "needs_david": "Needs a reference voice clip from David or a narrator he authorizes."
+    },
+    {
+      "task": "Run the reader over the real SCRVNR scene drafts and compare the lines that sound off against the corrections linter's hits.",
+      "why": "That tests the pitch itself: whether the ear and the linter catch the same voice slips.",
+      "obvious": false,
+      "repo": "duke-of-beans/SCRVNR-private",
+      "needs_david": null
+    }
+  ],
+  "needs": {
+    "python": [
+      "piper-tts"
+    ],
+    "npm": [],
+    "gpu": false,
+    "command": "python3 tools/scene_reader.py docs/prototypes/examples/scene-28.txt -o scene-28.wav --engine piper --piper-model en_US-lessac-medium --piper-download"
+  }
+}
